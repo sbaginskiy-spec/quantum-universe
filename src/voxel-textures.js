@@ -1,0 +1,4 @@
+import * as THREE from 'three';
+function texture(base,accent,seed=1){const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,16,16);let n=seed;for(let i=0;i<42;i++){n=(n*1664525+1013904223)>>>0;x.fillStyle=(n&1)?accent:'#17232b';x.globalAlpha=.18+(n%45)/100;x.fillRect(n%16,(n>>>8)%16,1+(n%3),1+(n%2));}x.globalAlpha=1;const t=new THREE.CanvasTexture(c);t.magFilter=THREE.NearestFilter;t.minFilter=THREE.NearestMipmapNearestFilter;t.colorSpace=THREE.SRGBColorSpace;return t}
+export const textures={stone:texture('#34444d','#71818a',2),dark:texture('#172c36','#37616b',4),metal:texture('#596d78','#b4c4ca',7),grass:texture('#285b48','#5da879',8),ice:texture('#477b9a','#a7eaff',9),sand:texture('#8a6746','#d3ad70',11)};
+export function mat(key,extra={}){return new THREE.MeshStandardMaterial({map:textures[key],roughness:.88,...extra})}
