@@ -1,29 +1,32 @@
-# QUANTUM UNIVERSE
+# QUANTUM UNIVERSE — Alpha 0.3
 
-**Flight Simulator · Alpha 0.1**
+Самостоятельная браузерная 3D-игра в блочном voxel-стиле, вдохновлённом визуальной подачей проекта «Варденяшка». Это отдельная реализация: собственный код, собственные материалы и геометрия.
 
-A small browser-based 3D space flight prototype built with Three.js.
+## Запуск
+Открой GitHub Pages после включения публикации из ветки `main`, папка `/`. Нужен интернет для загрузки Three.js с jsDelivr.
 
-## Run
-Open `index.html` in a modern browser. Internet access is required to load Three.js from jsDelivr.
+## Управление
+- WASD — полёт вперёд/назад/в стороны
+- Мышь — обзор (клик по сцене захватывает курсор)
+- Shift — ускорение
+- Space / Ctrl — вверх / вниз
+- B — переключение энергетического щита
+- Esc — освободить курсор
 
-## Controls
-- **W / S** — forward / backward
-- **A / D** — strafe
-- **Mouse** — look around (click the game to capture the pointer)
-- **Shift** — boost
-- **Space / Ctrl** — move up / down
-- **Esc** — release mouse pointer
+## Структура
+- `src/main.js` — запуск и игровой цикл
+- `src/world.js` — звёздное поле, станции и планеты
+- `src/ship.js` — блочная модель корабля
+- `src/controls.js` — полёт и управление
+- `src/systems.js` — кристаллы и дроны
+- `src/voxel-textures.js` — процедурные пиксельные материалы
+- `styles.css` — HUD и адаптивный интерфейс
 
-## Alpha 0.1
-- Third-person ship model and flight controls
-- Orbital station environment and starfield
-- Eight collectible energy cores
-- Speed and mission HUD
+## Alpha 0.3
+- Настоящая 3D-сцена WebGL на Three.js
+- Блочная геометрия корабля, станции и деталей планет
+- Процедурные 16×16-пиксельные текстуры с nearest-фильтрацией
+- Третье лицо, инерция, ускорение и вертикальное перемещение
+- Три планеты, орбитальная станция, энергетические кристаллы и дроны
 
-## Roadmap
-- [ ] Sound and engine effects
-- [ ] Mobile touch controls
-- [ ] Ship selection and upgrades
-- [ ] More sectors and missions
-- [ ] Save progress
+Визуальный стиль вдохновлён voxel-эстетикой «Варденяшки»; исходники этого проекта не копируются.
